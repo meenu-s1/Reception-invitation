@@ -60,15 +60,17 @@
   .s1 .art{inset:auto 0 -24px 0;height:calc(min(360px,42svh) + 24px)}
   .s1 .art svg{width:100%;height:100%;display:block}
   #templeArt{width:100%;height:100%}
-  .s1 .inner{padding-top:clamp(64px,11svh,92px)}
-  .vin{width:104px;margin:0 auto;filter:drop-shadow(0 0 10px rgba(247,226,160,.75))}
+  .s1 .inner{padding-top:clamp(60px,9svh,80px)}
+  .sri-head .lotus-motif{width:88px;margin:0 auto}
+  .sri-text{font-family:"Gilda Display",serif;font-size:15.5px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--heart);margin-top:10px}
+  .vin{width:96px;margin:16px auto 0;filter:drop-shadow(0 0 10px rgba(247,226,160,.75))}
   .vin svg{display:block;width:100%;height:auto}
-  .s1 h1{font-family:"Catamaran",sans-serif;font-weight:800;color:var(--heart);font-size:min(11vw,52px);line-height:1.22;margin-top:16px}
+  .s1 h1{font-family:"Catamaran",sans-serif;font-weight:800;color:var(--heart);font-size:min(11vw,52px);line-height:1.22;margin-top:12px}
   .s1 h1 span{display:block;white-space:nowrap}
   .s1 .t-date{font-family:"Catamaran",sans-serif;font-weight:700;font-size:clamp(18px,5.2vw,21px);color:var(--ink);margin-top:6px}
   .s1 .t-date .lb{font-weight:500;color:var(--ink-soft)}
   .avalum{position:absolute;z-index:1;left:0;right:0;top:56%;font-family:"Kavivanar",cursive;font-size:min(13.5vw,64px);line-height:1.15;color:transparent;-webkit-text-stroke:1.2px rgba(123,30,72,.16);transform:rotate(-6deg);text-align:center;pointer-events:none;white-space:nowrap}
-  .s1 .couple{margin-top:8svh;position:relative;z-index:2}
+  .s1 .couple{margin-top:6svh;position:relative;z-index:2}
   .s1 .mlbl{font-family:"Catamaran",sans-serif;font-weight:600;font-size:19px;color:var(--ink-soft)}
   .mbox{margin:14px auto 0;max-width:400px;border:1.4px solid rgba(74,56,48,.55);border-radius:26px;padding:20px 18px 22px;background:rgba(255,253,248,.88);box-shadow:6px 6px 0 rgba(123,30,72,.16),0 0 40px rgba(247,226,160,.4)}
   .mname{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:min(6.3vw,29px);line-height:1.55;color:var(--heart);white-space:nowrap}
@@ -170,11 +172,11 @@
   .cover-card{position:relative;width:min(480px,100%);height:100%;overflow:hidden;text-align:center;
     background:radial-gradient(ellipse at 50% 22%,#FFF9F1 0%,var(--blush) 58%,#EFD9D2 100%);
     box-shadow:0 0 70px rgba(122,101,92,.22);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:clamp(64px,10svh,92px) var(--pad) calc(clamp(56px,9svh,84px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .cover .lotus-motif{width:122px;margin:0 auto}
-  .cover-sri{font-family:"Gilda Display",serif;font-size:14px;letter-spacing:.34em;color:var(--ink-soft);margin-top:20px}
-  .cover-names{font-family:"Gilda Display",serif;color:var(--heart);font-size:min(9.4vw,44px);line-height:1.32;margin-top:14px}
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:clamp(66px,9svh,84px) var(--pad) calc(clamp(56px,9svh,84px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cover .lotus-motif{width:96px;margin:0 auto}
+  .cover-sri{font-family:"Gilda Display",serif;font-size:15.5px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--heart);margin-top:12px}
+  .cover-names{font-family:"Gilda Display",serif;color:var(--heart);font-size:min(9.4vw,44px);line-height:1.32;margin-top:auto}
   .cover-names .fin-name{display:block;white-space:nowrap}
   .cover-names .fin-amp{font-style:italic;color:var(--gold)}
   .cover-date{font-weight:700;font-size:13.5px;letter-spacing:.42em;text-indent:.42em;color:var(--ink-soft);margin-top:16px}
@@ -185,7 +187,7 @@
   .seal svg{width:30px;height:28px;display:block}
   .seal::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(191,155,69,.75);animation:seal-pulse 2.2s ease-out infinite;pointer-events:none}
   @keyframes seal-pulse{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.42);opacity:0}100%{transform:scale(1.42);opacity:0}}
-  .cover-tap{font-family:"Gilda Display",serif;font-style:italic;font-size:clamp(19px,5.4vw,22px);color:var(--heart);margin-top:22px}
+  .cover-tap{font-family:"Gilda Display",serif;font-style:italic;font-size:clamp(19px,5.4vw,22px);color:var(--heart);margin-top:22px;margin-bottom:auto}
   .cover.opened{opacity:0;transform:translateY(-3.5%);pointer-events:none;visibility:hidden}
   .music-toggle{position:fixed;z-index:90;left:max(14px,calc(50% - 226px));
     bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -256,7 +258,11 @@
     <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
     <p class="avalum" data-parallax-x="0.05" aria-hidden="true">அவளும் நானும்</p>
     <div class="inner center">
-      <div class="vin rv-z" id="vin" aria-hidden="true"></div>
+      <div class="sri-head rv-z">
+        <div class="lotus-motif" data-lotus aria-hidden="true"></div>
+        <p class="sri-text" lang="en">Sri Ramajayam</p>
+      </div>
+      <div class="vin rv-z d1" id="vin" aria-hidden="true"></div>
       <h1 class="rv d1"><span>திருமண</span> <span>வரவேற்பு</span> <span>அழைப்பிதழ்</span></h1>
       <div class="wave rv d2" data-wave aria-hidden="true"></div>
       <p class="t-date rv d3"><span class="lb">நாள் :</span> 14.02.2027 ஞாயிற்றுக்கிழமை</p>
