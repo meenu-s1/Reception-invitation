@@ -684,6 +684,7 @@
   var bgm = document.getElementById("bgm");
   var musicToggle = document.getElementById("musicToggle");
   var retryArmed = false;
+  var retryHandler = null;
   /* iOS Safari often refuses to play a large data: URI audio source.
      Convert it to a Blob object URL right away, well before the tap,
      so playback starts from a normal media URL. On any failure the
@@ -727,13 +728,20 @@
   function armRetry() {
     if (retryArmed) return;
     retryArmed = true;
-    document.addEventListener("click", function retry(e) {
+    retryHandler = function retry(e) {
       document.removeEventListener("click", retry, true);
       retryArmed = false;
+      retryHandler = null;
       /* The toggle handles its own tap; don't double-toggle it. */
       if (e.target && musicToggle.contains(e.target)) return;
       if (bgm.paused) playMusic();
-    }, true);
+    };
+    document.addEventListener("click", retryHandler, true);
+  }
+  function disarmRetry() {
+    if (retryHandler) document.removeEventListener("click", retryHandler, true);
+    retryHandler = null;
+    retryArmed = false;
   }
   function playMusic() {
     /* Called synchronously inside the tap handler so iOS keeps the
@@ -774,6 +782,18 @@
       setTogglePlaying(false);
     }
   });
+  /* Stop the music when the guest leaves the page (switches app/tab,
+     locks the phone, or navigates away). It does not auto-resume on
+     return — only a tap on the music toggle starts it again. */
+  function stopMusicOnLeave() {
+    disarmRetry();
+    if (!bgm.paused) bgm.pause();
+    setTogglePlaying(false);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopMusicOnLeave();
+  });
+  window.addEventListener("pagehide", stopMusicOnLeave);
   var opened = false;
   function openInvitation() {
     if (opened) return;
