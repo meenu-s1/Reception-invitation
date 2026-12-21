@@ -186,8 +186,6 @@
   .seal::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(191,155,69,.75);animation:seal-pulse 2.2s ease-out infinite;pointer-events:none}
   @keyframes seal-pulse{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.42);opacity:0}100%{transform:scale(1.42);opacity:0}}
   .cover-tap{font-family:"Gilda Display",serif;font-style:italic;font-size:clamp(19px,5.4vw,22px);color:var(--heart);margin-top:22px}
-  .cover-music{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
-  .cover-music svg{width:13px;height:13px;fill:var(--gold-deep)}
   .cover.opened{opacity:0;transform:translateY(-3.5%);pointer-events:none;visibility:hidden}
   .music-toggle{position:fixed;z-index:90;left:max(14px,calc(50% - 226px));
     bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -248,10 +246,6 @@
       <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12,21 C12,21 1,13.5 1,7 C1,3.5 3.7,1 7,1 C9.2,1 11,2.3 12,4 C13,2.3 14.8,1 17,1 C20.3,1 23,3.5 23,7 C23,13.5 12,21 12,21Z" fill="#7B1E48"/></svg>
     </button>
     <p class="cover-tap">Tap to open</p>
-    <p class="cover-music">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.76.64-.9l10-3.33A1 1 0 0 1 19 1.92v12.58a3 3 0 1 1-2-2.83V6.1l-8 2.67v9.73z"/></svg>
-      With music
-    </p>
   </div>
 </div>
 
