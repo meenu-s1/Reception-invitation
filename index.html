@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Wedding Reception Invitation</title>
+<meta name="description" content="S. Subramanian &amp; Dr. P. Varsha — Wedding Reception, Sunday 14 February 2027, Annaa Mahal A/C, Pudukkottai." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Josefin+Sans:wght@300;400;600;700&family=Catamaran:wght@500;600;700;800&family=Noto+Serif+Tamil:wght@500;600;700&family=Kavivanar&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F7F3EA; --paper-2:#FBF7EE; --blush:#F6E8E4; --blush-2:#F1DDD8;
+    --sage:#E7EBDD; --sage-deep:#5F7052; --ink:#4A3830; --ink-soft:#7A655C;
+    --kolam:#8A7468; --heart:#7B1E48; --heart-soft:#C2185B;
+    --gold:#BF9B45; --gold-deep:#9A6B1F; --gold-pale:#F5E6A8;
+    --pad:clamp(26px,8vw,44px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Josefin Sans",system-ui,sans-serif;
+    background:radial-gradient(ellipse at 50% 0%,#F3E7DE 0%,#E9E4D8 58%,#DFE3D2 100%);
+    color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--heart);color:var(--paper)}
+  .progress{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:3px;z-index:70;background:rgba(74,56,48,.12);pointer-events:none}
+  .progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--heart-soft));transform-origin:0 50%;transform:scaleX(0)}
+  .kolam-badge{position:fixed;z-index:70;pointer-events:none;right:max(14px,calc(50% - 226px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:46px;height:46px;border-radius:50%;background:rgba(251,247,238,.85);box-shadow:0 4px 18px rgba(74,56,48,.18);display:grid;place-items:center;backdrop-filter:blur(4px)}
+  .kolam-badge svg{width:34px;height:34px;display:block;will-change:transform}
+  .sky{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:40;pointer-events:none;overflow:hidden}
+  .spark{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0}
+  .spark svg{display:block;width:100%;height:100%}
+  .page{width:min(480px,100%);margin:0 auto;position:relative;background:var(--paper);box-shadow:0 0 70px rgba(122,101,92,.22);overflow:hidden}
+  section{position:relative;overflow:hidden}
+  .art{position:absolute;inset:-6% 0;z-index:0;will-change:transform}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .inner{position:relative;z-index:2;padding:var(--pad)}
+  .center{text-align:center}
+  .kolam-strip{position:absolute;left:50%;transform:translateX(-50%);width:min(300px,74%);height:30px;z-index:3;pointer-events:none;opacity:.62}
+  .kolam-strip.top{top:16px}
+  .kolam-strip svg{display:block;width:100%;height:100%}
+  .bokeh{position:absolute;border-radius:50%;z-index:1;pointer-events:none;will-change:transform}
+  .rv{opacity:0;transform:translateY(26px);filter:blur(9px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+  .rv-z{opacity:0;transform:scale(.88);filter:blur(9px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+  .rv-l{opacity:0;transform:translateX(-36px);filter:blur(7px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+  .rv-r{opacity:0;transform:translateX(36px);filter:blur(7px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+  .in .rv,.in .rv-z,.in .rv-l,.in .rv-r{opacity:1;transform:none;filter:blur(0)}
+  .d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.36s}
+  .d4{transition-delay:.5s}.d5{transition-delay:.64s}.d6{transition-delay:.8s}.d7{transition-delay:.96s}
+  .gold-text{background-image:linear-gradient(100deg,#7A5A16,#BF9B45 22%,#EBD48A 38%,#BF9B45 55%,#8A651C 75%,#D9BC6E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .wave{display:flex;justify-content:center;margin:14px 0}
+  .wave svg{display:block}
+
+  .s1{min-height:108svh;background:var(--paper-2)}
+  .s1 .art{inset:auto 0 -24px 0;height:calc(min(360px,42svh) + 24px)}
+  .s1 .art svg{width:100%;height:100%;display:block}
+  #templeArt{width:100%;height:100%}
+  .s1 .inner{padding-top:clamp(64px,11svh,92px)}
+  .vin{width:104px;margin:0 auto;filter:drop-shadow(0 0 10px rgba(247,226,160,.75))}
+  .vin svg{display:block;width:100%;height:auto}
+  .s1 h1{font-family:"Catamaran",sans-serif;font-weight:800;color:var(--heart);font-size:min(12.5vw,58px);line-height:1.22;margin-top:16px}
+  .s1 .t-date{font-family:"Catamaran",sans-serif;font-weight:700;font-size:clamp(18px,5.2vw,21px);color:var(--ink);margin-top:6px}
+  .s1 .t-date .lb{font-weight:500;color:var(--ink-soft)}
+  .avalum{position:absolute;z-index:1;left:0;right:0;top:56%;font-family:"Kavivanar",cursive;font-size:min(13.5vw,64px);line-height:1.15;color:transparent;-webkit-text-stroke:1.2px rgba(123,30,72,.16);transform:rotate(-6deg);text-align:center;pointer-events:none;white-space:nowrap}
+  .s1 .couple{margin-top:8svh;position:relative;z-index:2}
+  .s1 .mlbl{font-family:"Catamaran",sans-serif;font-weight:600;font-size:19px;color:var(--ink-soft)}
+  .mbox{margin:14px auto 0;max-width:400px;border:1.4px solid rgba(74,56,48,.55);border-radius:26px;padding:20px 18px 22px;background:rgba(255,253,248,.88);box-shadow:6px 6px 0 rgba(123,30,72,.16),0 0 40px rgba(247,226,160,.4)}
+  .mname{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:min(6.3vw,29px);line-height:1.55;color:var(--heart);white-space:nowrap}
+  .mname small{font-family:"Catamaran",sans-serif;font-weight:700;font-size:13px;color:var(--gold-deep);margin-left:6px}
+  .scroll-cue{margin:26px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .scroll-cue .stem{width:1.5px;height:40px;background:linear-gradient(var(--gold),transparent)}
+  .scroll-cue svg{width:15px;height:15px;stroke:var(--heart)}
+
+  .s2{min-height:106svh;background:radial-gradient(ellipse at 50% 18%,#FFFDF8 0%,var(--paper) 58%,#F3E9DF 100%)}
+  .lotus-single{width:46px;margin:40px auto 0}
+  .lotus-single svg{display:block;width:100%;height:auto}
+  .s2 .inner{padding-top:clamp(66px,11svh,94px)}
+  .esri{font-family:"Gilda Display",serif;font-size:15px;letter-spacing:.34em;color:var(--ink-soft)}
+  .s2 h2{font-family:"Gilda Display",serif;font-weight:400;color:var(--heart);font-size:min(12.8vw,58px);line-height:1.14;margin-top:18px;will-change:transform}
+  .s2 h2 .it{font-style:italic;color:var(--ink)}
+  .einv{font-family:"Gilda Display",serif;font-style:italic;font-size:clamp(17px,4.9vw,20px);line-height:1.6;color:var(--ink-soft);margin-top:24px}
+  .ename{font-family:"Gilda Display",serif;color:var(--heart);font-size:min(9.6vw,43px);line-height:1.3;margin-top:30px;white-space:nowrap}
+  .ename small{font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;color:var(--gold-deep);margin-left:6px}
+  .eamp{font-family:"Gilda Display",serif;font-style:italic;font-size:30px;color:var(--gold);line-height:1;margin-top:10px}
+  .ename.second{margin-top:10px}
+  .epar{font-size:15.5px;font-style:italic;font-weight:600;line-height:1.7;color:var(--ink-soft);margin-top:22px}
+
+  .s3{min-height:108svh;background:radial-gradient(ellipse at 50% 30%,#FFFDF8 0%,var(--blush) 55%,var(--blush-2) 100%)}
+  .s3 .inner{padding-top:clamp(66px,11svh,94px)}
+  .cal-head{font-family:"Gilda Display",serif;color:var(--ink);font-size:clamp(20px,5.6vw,24px);letter-spacing:.14em}
+  .cal-head .cm{font-style:italic;font-size:min(13.5vw,60px);letter-spacing:0;color:var(--heart);margin-right:12px}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);max-width:392px;margin:30px auto 0;font-weight:300;font-size:clamp(17px,4.8vw,21px);color:var(--ink)}
+  .calgrid .ch{font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--ink-soft);padding:8px 0 14px;text-align:center}
+  .calgrid .ch.sun{color:var(--heart-soft)}
+  .cd{position:relative;height:clamp(46px,13vw,58px);display:flex;align-items:center;justify-content:center}
+  .cd.sun{color:var(--heart)}
+  .cd .hrt{position:absolute;left:50%;top:50%;width:clamp(50px,14.5vw,64px);transform:translate(-50%,-50%) scale(.4);opacity:0;filter:drop-shadow(0 4px 14px rgba(194,24,91,.45));transition:transform .9s cubic-bezier(.34,1.56,.64,1) .55s,opacity .5s ease .55s}
+  .cd .hrt svg{display:block;width:100%;height:auto}
+  .in .cd .hrt{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .in .cd .hrt svg{animation:heartbeat 1.7s ease-in-out 1.6s infinite;transform-origin:50% 55%}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}52%{transform:scale(1)}}
+  .cd.hit span{position:relative;z-index:2;color:#fff;font-weight:700}
+  .when{display:grid;grid-template-columns:1fr 1px auto 1px 1fr;column-gap:clamp(10px,3.6vw,24px);align-items:center;max-width:420px;margin:42px auto 0}
+  .w-l{text-align:right;font-family:"Gilda Display",serif;font-size:clamp(17px,4.8vw,21px);letter-spacing:.22em;color:var(--ink)}
+  .w-bar{width:1px;height:96px;background:rgba(74,56,48,.45)}
+  .w-mid{text-align:center}
+  .w-m{font-weight:700;font-size:14px;letter-spacing:.42em;color:var(--ink-soft);text-indent:.42em}
+  .w-d{font-family:"Gilda Display",serif;font-size:clamp(52px,15vw,68px);line-height:1.05;color:var(--heart)}
+  .w-y{font-weight:700;font-size:14px;letter-spacing:.42em;color:var(--ink-soft);text-indent:.42em}
+  .w-r{text-align:left;font-family:"Gilda Display",serif;font-size:clamp(17px,4.8vw,20px);line-height:1.4;color:var(--ink)}
+  .w-r .it{font-style:italic;color:var(--heart)}
+
+  .ticker{background:#F6E7E0;color:var(--heart);border-top:1px solid rgba(191,155,69,.45);border-bottom:1px solid rgba(191,155,69,.45);transform:rotate(-1.6deg) scale(1.05);overflow:hidden;padding:10px 0;white-space:nowrap;position:relative;z-index:4}
+  .ticker-track{display:inline-flex;will-change:transform}
+  .ticker-track span{font-size:12.5px;font-weight:700;letter-spacing:.3em;padding-right:14px}
+
+  .s4{min-height:104svh;background:radial-gradient(ellipse at 50% 24%,#FCFBF3 0%,var(--sage) 70%,#DCE3CF 100%)}
+  .s4 .inner{padding-top:clamp(60px,10svh,86px)}
+  .ilbl{font-family:"Catamaran",sans-serif;font-weight:600;font-size:18px;color:var(--sage-deep)}
+  .vname{font-family:"Catamaran",sans-serif;font-weight:800;color:var(--heart);font-size:min(11.5vw,52px);line-height:1.25;margin-top:8px}
+  .vaddr{font-family:"Catamaran",sans-serif;font-weight:600;font-size:clamp(18px,5.1vw,21px);line-height:1.6;color:var(--ink);margin-top:12px}
+  .s4 .at{font-family:"Gilda Display",serif;font-style:italic;font-size:19px;color:var(--ink-soft);margin-top:40px}
+  .venue{font-family:"Gilda Display",serif;font-size:min(9.4vw,42px);letter-spacing:.12em;color:var(--ink);margin-top:10px;line-height:1.25}
+  .bbox{margin:44px auto 0;max-width:400px;border:1.2px solid rgba(74,56,48,.45);border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.5);box-shadow:0 0 34px rgba(247,226,160,.45);font-family:"Catamaran",sans-serif;font-weight:600;font-size:clamp(16.5px,4.7vw,19px);line-height:1.75;color:var(--ink)}
+  .lotus-row{display:flex;justify-content:center;gap:26px;margin-top:44px}
+  .lotus-row svg{width:44px;height:auto;display:block}
+
+  .s5{min-height:112svh;background:var(--paper-2)}
+  .s5 .inner{padding-top:clamp(66px,11svh,94px)}
+  .wl{font-family:"Catamaran",sans-serif;font-weight:600;font-size:clamp(17px,4.9vw,20px);color:var(--ink-soft)}
+  .wbig{font-family:"Catamaran",sans-serif;font-weight:800;color:var(--heart);font-size:min(10.6vw,48px);line-height:1.4;margin-top:10px}
+  .drums{width:110px;margin:30px auto 0}
+  .drums svg{display:block;width:100%;height:auto}
+  .lamp{width:84px;margin:52px auto 0;filter:drop-shadow(0 0 14px rgba(250,200,90,.65))}
+  .lamp svg{display:block;width:100%;height:auto}
+  .flame{transform-box:fill-box;transform-origin:50% 100%}
+  .in .flame{animation:flicker 1.15s ease-in-out infinite alternate}
+  .in .flame.f2{animation-duration:.95s;animation-delay:.25s}
+  .in .flame.f3{animation-duration:1.3s;animation-delay:.5s}
+  @keyframes flicker{from{transform:scaleY(.92) scaleX(1.04)}to{transform:scaleY(1.1) scaleX(.95)}}
+  .anb{font-family:"Catamaran",sans-serif;font-weight:700;font-style:italic;font-size:clamp(20px,5.6vw,24px);color:var(--gold-deep);margin-top:22px}
+  .sig{margin-top:18px}
+  .sig p{font-family:"Noto Serif Tamil",serif;font-weight:700;color:var(--ink);font-size:clamp(19px,5.4vw,23px);line-height:1.5;padding:11px 0;border-bottom:1px solid rgba(74,56,48,.14)}
+  .sig p:first-child{border-top:1px solid rgba(74,56,48,.14)}
+  .sig small{font-family:"Catamaran",sans-serif;font-weight:700;font-size:14.5px;color:var(--ink-soft)}
+  .addr{font-family:"Catamaran",sans-serif;font-weight:600;font-size:17.5px;color:var(--ink);margin-top:26px}
+  .cell{font-weight:600;font-size:16.5px;letter-spacing:.04em;color:var(--heart);margin-top:8px}
+
+  .s6{min-height:102svh;background:radial-gradient(ellipse at 50% 24%,#FFF9F1 0%,var(--blush) 58%,#EFD9D2 100%);color:var(--ink)}
+  .s6 .inner{padding-top:clamp(72px,13svh,110px);padding-bottom:calc(clamp(84px,15svh,130px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mono{position:relative;width:196px;height:196px;margin:0 auto;font-family:"Gilda Display",serif}
+  .mono .ring{position:absolute;inset:0;border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 24px rgba(247,226,160,.5),inset 0 0 18px rgba(247,226,160,.35)}
+  .mono .ring2{position:absolute;inset:9px;border:1px solid rgba(191,155,69,.55);border-radius:50%}
+  .mono .m1{position:absolute;left:38px;top:16px;font-size:106px;line-height:1}
+  .mono .m2{position:absolute;left:88px;top:66px;font-size:114px;line-height:1}
+  .love{font-family:"Gilda Display",serif;font-style:italic;font-size:min(12vw,54px);color:var(--heart);margin-top:36px}
+  .fin-title{font-family:"Catamaran",sans-serif;font-weight:800;font-size:clamp(22px,6.4vw,28px);color:var(--heart);margin-top:44px;line-height:1.4}
+  .fin-names{font-family:"Noto Serif Tamil",serif;font-weight:600;font-size:clamp(17px,4.9vw,20px);color:var(--ink-soft);margin-top:14px}
+  .fin-names .hrt-i{display:inline-block;width:19px;vertical-align:-3px;margin:0 7px}
+  .fin-names .hrt-i svg{display:block;width:100%;height:auto}
+  .fin-date{font-family:"Gilda Display",serif;font-size:17px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-deep);margin-top:16px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv,.rv-z,.rv-l,.rv-r{opacity:1;transform:none;filter:none;transition:none}
+    .cd .hrt{opacity:1;transform:translate(-50%,-50%);transition:none}
+    .in .cd .hrt svg,.in .flame{animation:none}
+    .ticker{transform:none}
+    .sky{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="kolam-badge" aria-hidden="true">
+  <svg id="kolamBadge" viewBox="0 0 100 100" fill="none">
+    <g fill="#7B1E48">
+      <circle cx="50" cy="50" r="4.5" fill="#BF9B45"/>
+      <circle cx="50" cy="14" r="3.4"/><circle cx="50" cy="86" r="3.4"/>
+      <circle cx="14" cy="50" r="3.4"/><circle cx="86" cy="50" r="3.4"/>
+      <circle cx="25" cy="25" r="3"/><circle cx="75" cy="25" r="3"/>
+      <circle cx="25" cy="75" r="3"/><circle cx="75" cy="75" r="3"/>
+      <circle cx="50" cy="30" r="2.4" fill="#5F7052"/><circle cx="50" cy="70" r="2.4" fill="#5F7052"/>
+      <circle cx="30" cy="50" r="2.4" fill="#5F7052"/><circle cx="70" cy="50" r="2.4" fill="#5F7052"/>
+    </g>
+    <path d="M50 22 C64 34 64 66 50 78 C36 66 36 34 50 22 Z" stroke="#BF9B45" stroke-width="2.2"/>
+    <path d="M22 50 C34 36 66 36 78 50 C66 64 34 64 22 50 Z" stroke="#BF9B45" stroke-width="2.2"/>
+  </svg>
+</div>
+
+<main class="page">
+
+  <section class="s1" lang="ta" data-reveal>
+    <div class="art" data-parallax="0.05" aria-hidden="true"><div id="templeArt"></div></div>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <p class="avalum" data-parallax-x="0.05" aria-hidden="true">அவளும் நானும்</p>
+    <div class="inner center">
+      <div class="vin rv-z" id="vin" aria-hidden="true"></div>
+      <h1 class="rv d1">திருமண வரவேற்பு<br />அழைப்பிதழ்</h1>
+      <div class="wave rv d2" data-wave aria-hidden="true"></div>
+      <p class="t-date rv d3"><span class="lb">நாள் :</span> 14.02.2027 ஞாயிற்றுக்கிழமை</p>
+      <div class="couple">
+        <p class="mlbl rv d4">மணமக்கள் :</p>
+        <div class="mbox rv-z d5">
+          <p class="mname">S. சுப்பிரமணியன்<small>B.Tech.,</small></p>
+          <p class="mname">Dr. P. வர்ஷா<small>B.D.S.,</small></p>
+        </div>
+      </div>
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+        <span class="stem"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="s2" data-reveal>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="inner center">
+      <p class="esri rv">Sri Ramajayam</p>
+      <h2 id="s2Title"><span class="rv d1" style="display:block">Wedding</span><span class="rv d2 it" style="display:block">Reception</span></h2>
+      <p class="einv rv d3">We cordially invite you and your family to<br />bless and celebrate the reception of</p>
+      <p class="ename rv d4">S. Subramanian<small>B.Tech.,</small></p>
+      <p class="eamp rv-z d5" aria-hidden="true">&amp;</p>
+      <p class="ename second rv d5">Dr. P. Varsha<small>B.D.S.,</small></p>
+      <p class="epar rv d6">(D/o Mr. V. Pancharathnam,<br />Retired Officer, Canara Bank (Ex-Syndicate Bank)<br />&amp; Mrs. P. Ananthi, Chennai)</p>
+      <div class="lotus-single rv-z d7" aria-hidden="true">
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E58CA5"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F2A9BF"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F2A9BF"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#7A8B6F"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="s3" data-reveal>
+    <div class="bokeh" data-parallax="0.14" style="width:210px;height:210px;left:-80px;top:8%;background:radial-gradient(circle,rgba(255,206,220,.65),rgba(255,206,220,0) 68%)" aria-hidden="true"></div>
+    <div class="bokeh" data-parallax="0.1" style="width:170px;height:170px;right:-60px;top:52%;background:radial-gradient(circle,rgba(245,230,168,.7),rgba(245,230,168,0) 68%)" aria-hidden="true"></div>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="inner center">
+      <p class="cal-head rv"><span class="cm">February</span>2027</p>
+      <div class="calgrid rv d2" id="calgrid" role="img" aria-label="February 2027 calendar, with a heart on Sunday the 14th"></div>
+      <div class="when">
+        <p class="w-l rv-l d4">SUNDAY</p>
+        <span class="w-bar rv d4" aria-hidden="true"></span>
+        <div class="w-mid rv-z d5">
+          <p class="w-m">FEB</p>
+          <p class="w-d" id="big14">14</p>
+          <p class="w-y">2027</p>
+        </div>
+        <span class="w-bar rv d4" aria-hidden="true"></span>
+        <p class="w-r rv-r d4">From 6.30 PM<br /><span class="it">onwards</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C ·&nbsp;</span>
+      <span>14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C · 14.02.2027 · ANNAA MAHAL A/C ·&nbsp;</span>
+    </div>
+  </div>
+
+  <section class="s4" lang="ta" data-reveal>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="bokeh" data-parallax="0.12" style="width:190px;height:190px;right:-70px;top:6%;background:radial-gradient(circle,rgba(255,248,220,.8),rgba(255,248,220,0) 68%)" aria-hidden="true"></div>
+    <div class="inner center">
+      <p class="ilbl rv">இடம் :</p>
+      <p class="vname rv d1">அன்னா A/c மஹால்,</p>
+      <p class="vaddr rv d2">கருவேப்பிலான் ரயில்வேகேட் அருகில்,<br />புதுக்கோட்டை.</p>
+      <p class="at rv d3" lang="en">at</p>
+      <p class="venue rv d4" lang="en">ANNAA MAHAL A/C</p>
+      <div class="bbox rv-z d5">
+        <p>பஸ்ரூட் : புதுக்கோட்டை to கீரனூர் ரோடு<br />
+        பேருந்து நிறுத்தம் : பாலன்நகர்<br />
+        டவுன் பஸ் : 2. 8. 20. 30. 31</p>
+      </div>
+      <div class="lotus-row rv d6" aria-hidden="true">
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E58CA5"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F2A9BF"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F2A9BF"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#7A8B6F"/></svg>
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E8A13C"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F6B840"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F6B840"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#5F7052"/></svg>
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E58CA5"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F7C3D2"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F7C3D2"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#7A8B6F"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="s5" lang="ta" data-reveal>
+    <div class="bokeh" data-parallax="0.1" style="width:180px;height:180px;left:-70px;top:38%;background:radial-gradient(circle,rgba(255,226,200,.75),rgba(255,226,200,0) 68%)" aria-hidden="true"></div>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="inner center">
+      <p class="wl rv">தங்கள் நல்வரவை விரும்பும் :</p>
+      <p class="wbig rv d1">இனிய உறவுகளும்....</p>
+      <p class="wbig rv d2">இதய நட்புகளும்.....</p>
+      <div class="drums rv-z d3" id="drums" aria-hidden="true"></div>
+      <div class="lamp rv-z d4" id="lamp" aria-hidden="true"></div>
+      <p class="anb rv d5">அன்புடன் அழைப்பது,</p>
+      <div class="sig">
+        <p class="rv d5">K. சீதாராமன்</p>
+        <p class="rv d6">S. புவனேஸ்வரி <small>(HM, VELLANJAR)</small></p>
+        <p class="rv d6">S. மீனாக்ஷி <small>B.Tech., (Walmart, Chennai)</small></p>
+      </div>
+      <p class="addr rv d7">மேட்டுத்தெரு, திருக்கோகர்ணம்.</p>
+      <p class="cell rv d7">செல் : 97884 02383, 90956 31978.</p>
+    </div>
+  </section>
+
+  <section class="s6" data-reveal>
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="inner center">
+      <div class="mono rv-z" aria-hidden="true">
+        <span class="ring"></span><span class="ring2"></span>
+        <span class="m1 gold-text">V</span><span class="m2 gold-text">S</span>
+      </div>
+      <p class="love rv d2">With Love</p>
+      <p class="fin-title rv d3" lang="ta">திருமண வரவேற்பு அழைப்பிதழ்</p>
+      <p class="fin-names rv d4" lang="ta">S. சுப்பிரமணியன்<span class="hrt-i" aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12,21 C12,21 1,13.5 1,7 C1,3.5 3.7,1 7,1 C9.2,1 11,2.3 12,4 C13,2.3 14.8,1 17,1 C20.3,1 23,3.5 23,7 C23,13.5 12,21 12,21Z" fill="#C2185B"/></svg></span>Dr. P. வர்ஷா</p>
+      <p class="fin-date rv d5">14 · 02 · 2027</p>
+      <div class="lotus-row rv d6" aria-hidden="true">
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E58CA5"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F2A9BF"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F2A9BF"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#7A8B6F"/></svg>
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E8A13C"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F6B840"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F6B840"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#5F7052"/></svg>
+        <svg viewBox="0 0 60 40"><path d="M30 4 C36 14 36 24 30 32 C24 24 24 14 30 4Z" fill="#E58CA5"/><path d="M12 12 C22 14 28 21 29 32 C19 30 13 22 12 12Z" fill="#F7C3D2"/><path d="M48 12 C38 14 32 21 31 32 C41 30 47 22 48 12Z" fill="#F7C3D2"/><path d="M6 26 C16 32 44 32 54 26 C48 36 12 36 6 26Z" fill="#7A8B6F"/></svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HEART = "#7B1E48";
+
+  function kolamDivider() {
+    var col = "#9A7F6F";
+    function motif(cx, sc, gold) {
+      var w = (1.05 / sc).toFixed(2);
+      var out = '<g transform="translate(' + cx + ',15) scale(' + sc + ')" fill="none" stroke="' + col + '" stroke-width="' + w + '">' +
+        '<path d="M-22,0 C-12,-11 12,-11 22,0 C12,11 -12,11 -22,0 Z"/>' +
+        '<path d="M0,-13 C8,-6 8,6 0,13 C-8,6 -8,-6 0,-13 Z"/></g>';
+      var r = (0.55 + 0.6 * sc).toFixed(2);
+      out += '<g fill="' + col + '">' +
+        '<circle cx="' + (cx - 11 * sc) + '" cy="15" r="' + r + '"/>' +
+        '<circle cx="' + (cx + 11 * sc) + '" cy="15" r="' + r + '"/>' +
+        '<circle cx="' + cx + '" cy="' + (15 - 6.5 * sc) + '" r="' + r + '"/>' +
+        '<circle cx="' + cx + '" cy="' + (15 + 6.5 * sc) + '" r="' + r + '"/></g>';
+      out += '<circle cx="' + cx + '" cy="15" r="' + (gold ? 1.7 : 1.1) + '" fill="' + (gold ? "#BF9B45" : col) + '"/>';
+      return out;
+    }
+    var trails = "";
+    for (var i = 0; i < 6; i++) {
+      var x = 24 + i * 11, r = (0.75 + i * 0.15).toFixed(2), o = (0.3 + i * 0.11).toFixed(2);
+      trails += '<circle cx="' + x + '" cy="15" r="' + r + '" fill="' + col + '" opacity="' + o + '"/>';
+      trails += '<circle cx="' + (300 - x) + '" cy="15" r="' + r + '" fill="' + col + '" opacity="' + o + '"/>';
+    }
+    return '<svg viewBox="0 0 300 30">' + trails + motif(104, 0.6, false) + motif(196, 0.6, false) + motif(150, 1, true) + "</svg>";
+  }
+  document.querySelectorAll("[data-kolam]").forEach(function (el) { el.innerHTML = kolamDivider(); });
+
+  document.querySelectorAll("[data-wave]").forEach(function (el) {
+    var n = 22, d = "M0,6";
+    for (var i = 0; i < n; i++) {
+      var x = i * 12;
+      d += " C" + (x + 3) + ",6 " + (x + 4) + ",2 " + (x + 6) + ",2 C" + (x + 8) + ",2 " + (x + 8) + ",5 " + (x + 6.5) + ",5 C" + (x + 5) + ",5 " + (x + 5.5) + ",2 " + (x + 8) + ",2 C" + (x + 10) + ",2 " + (x + 10) + ",6 " + (x + 12) + ",6";
+    }
+    el.innerHTML = '<svg viewBox="0 0 ' + n * 12 + ' 8" width="264" height="10"><path d="' + d + '" fill="none" stroke="#8A7468" stroke-width="0.8"/></svg>';
+  });
+
+  document.getElementById("vin").innerHTML =
+    '<svg viewBox="0 0 60 66"><defs><linearGradient id="vg" x1="0" y1="0" x2="60" y2="21" gradientUnits="userSpaceOnUse" spreadMethod="reflect">' +
+    '<stop offset="0" stop-color="#7A5A16"/><stop offset=".34" stop-color="#F5E6A8"/><stop offset=".64" stop-color="#7A5A16"/><stop offset="1" stop-color="#BF9B45"/></linearGradient></defs>' +
+    '<g fill="none" stroke="url(#vg)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M23,15 C24,9 27,5 30,2.6 C33,5 36,9 37,15 Z" fill="url(#vg)" fill-opacity=".16" stroke="none"/>' +
+    '<path d="M23,15 C24,9 27,5 30,2.6 C33,5 36,9 37,15"/><path d="M27,11.4 Q30,9 33,11.4" stroke-width=".8"/>' +
+    '<path d="M22,15.5 H38 M22.6,17.6 H37.4"/>' +
+    '<path d="M22.6,17.6 C21.6,20.5 21.6,24 22.6,27.5 M37.4,17.6 C38.4,20.5 38.4,24 37.4,27.5"/>' +
+    '<path d="M22.6,19 C14,15 7,20 8,29 C9,36 14,40 19,38 C21,37 22.6,34 23.6,31"/>' +
+    '<path d="M37.4,19 C46,15 53,20 52,29 C51,36 46,40 41,38 C39,37 37.4,34 36.4,31"/>' +
+    '<path d="M19.5,22.5 C14.5,21.5 11.5,26 12.5,31 M40.5,22.5 C45.5,21.5 48.5,26 47.5,31" stroke-width=".75" opacity=".75"/>' +
+    '<path d="M23.6,31 C24.6,34 26,35.6 27,36.2 M36.4,31 C35.4,34 34,35.6 33,36.2"/>' +
+    '<path d="M27,36.2 C26.5,42 27,48 29,52 C31,56 36,57 38.5,54 C40.5,51.5 39,48.5 36.5,49.2"/>' +
+    '<path d="M33,36.2 C32.6,41 32.6,45 33.6,47.8 C34.3,49.6 35.4,50 36.5,49.2"/>' +
+    '<path d="M28.2,40.5 Q30.6,41.6 32.8,40.5 M28.4,44.5 Q30.8,45.6 33,44.4" stroke-width=".7" opacity=".75"/>' +
+    '<path d="M24.8,25.6 Q26.6,24.2 28.4,25.6 M31.6,25.6 Q33.4,24.2 35.2,25.6"/>' +
+    '<path d="M33.8,38.2 C36,39.2 38,38.8 39.2,37.2"/><path d="M17,60.5 Q30,66 43,60.5" stroke-width="1"/></g>' +
+    '<g fill="url(#vg)"><circle cx="30" cy="1.6" r="1"/><circle cx="26" cy="16.6" r=".55"/><circle cx="30" cy="16.6" r=".55"/><circle cx="34" cy="16.6" r=".55"/>' +
+    '<circle cx="26.6" cy="25.9" r=".55"/><circle cx="33.4" cy="25.9" r=".55"/><circle cx="23.5" cy="62.6" r=".7"/><circle cx="30" cy="63.9" r=".8"/><circle cx="36.5" cy="62.6" r=".7"/></g>' +
+    '<path d="M30,19.6 V22.8" stroke="' + HEART + '" stroke-width="1.1" stroke-linecap="round"/><circle cx="30" cy="23.8" r=".8" fill="' + HEART + '"/></svg>';
+
+  function drum(x, y, rot) {
+    return '<g transform="translate(' + x + "," + y + ") rotate(" + rot + ' 13 18)">' +
+      '<path d="M0,6 C-2.5,14 -2.5,22 0,30 L26,30 C28.5,22 28.5,14 26,6 Z" fill="#6B3A24"/>' +
+      '<path d="M3,8 L9,28 M9,8 L15,28 M15,8 L21,28 M9,8 L3,28 M15,8 L9,28 M21,8 L15,28 M21,8 L25,20" stroke="#A86A44" stroke-width=".8" fill="none"/>' +
+      '<ellipse cx="13" cy="30" rx="13" ry="3.6" fill="#5E3320"/>' +
+      '<ellipse cx="13" cy="6" rx="13" ry="4.2" fill="#EADCC4" stroke="#6B3A24" stroke-width="1.3"/>' +
+      '<ellipse cx="13" cy="6" rx="8" ry="2.4" fill="none" stroke="#C4A87E" stroke-width=".6"/></g>';
+  }
+  document.getElementById("drums").innerHTML = '<svg viewBox="-4 -2 68 42">' + drum(1, 2, -10) + drum(32, 4, 10) + "</svg>";
+
+  function flame(x, y, s, cls) {
+    return '<g class="flame ' + cls + '">' +
+      '<path d="M' + x + "," + (y - 10 * s) + " C" + (x + 3.4 * s) + "," + (y - 5 * s) + " " + (x + 3.2 * s) + "," + y + " " + x + "," + y +
+      " C" + (x - 3.2 * s) + "," + y + " " + (x - 3.4 * s) + "," + (y - 5 * s) + " " + x + "," + (y - 10 * s) + 'Z" fill="#E0762A"/>' +
+      '<path d="M' + x + "," + (y - 6 * s) + " C" + (x + 1.6 * s) + "," + (y - 3 * s) + " " + (x + 1.5 * s) + "," + (y - 0.6 * s) + " " + x + "," + (y - 0.6 * s) +
+      " C" + (x - 1.5 * s) + "," + (y - 0.6 * s) + " " + (x - 1.6 * s) + "," + (y - 3 * s) + " " + x + "," + (y - 6 * s) + 'Z" fill="#F8CD4F"/></g>';
+  }
+  document.getElementById("lamp").innerHTML =
+    '<svg viewBox="0 0 70 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="70" y2="24" gradientUnits="userSpaceOnUse" spreadMethod="reflect">' +
+    '<stop offset="0" stop-color="#7A5A16"/><stop offset=".34" stop-color="#F5E6A8"/><stop offset=".64" stop-color="#7A5A16"/><stop offset="1" stop-color="#BF9B45"/></linearGradient></defs>' +
+    flame(22, 33, 0.85, "f2") + flame(48, 33, 0.85, "f3") +
+    '<g fill="url(#lg)"><path d="M35,4 C39,8.5 39,14 35,17 C31,14 31,8.5 35,4Z"/><circle cx="35" cy="2.6" r="1.5"/><rect x="33.9" y="16.5" width="2.2" height="9"/>' +
+    '<ellipse cx="35" cy="20.5" rx="3" ry="1.2"/><ellipse cx="35" cy="26" rx="4.2" ry="1.5"/>' +
+    '<path d="M10,32 C20,30.4 50,30.4 60,32 L56.5,37 C50,43 20,43 13.5,37 Z"/><path d="M10,32 L3.5,29.6 L12.5,35.2 Z"/><path d="M60,32 L66.5,29.6 L57.5,35.2 Z"/>' +
+    '<path d="M30.5,32 L35,27.6 L39.5,32 Z"/><path d="M33.6,42 L33.1,80 L36.9,80 L36.4,42 Z"/>' +
+    '<ellipse cx="35" cy="44" rx="5" ry="1.9"/><ellipse cx="35" cy="54" rx="3.4" ry="2.4"/><ellipse cx="35" cy="67" rx="3.8" ry="2.6"/><ellipse cx="35" cy="79.5" rx="6.2" ry="2"/>' +
+    '<path d="M27,82 C31,80.6 39,80.6 43,82 L50,91 C40,94 30,94 20,91 Z"/><ellipse cx="35" cy="93" rx="18" ry="2.8"/></g>' +
+    '<g fill="none" stroke="#F7F3EA" stroke-width=".55" opacity=".7" stroke-linecap="round"><path d="M15,35.4 C25,39.4 45,39.4 55,35.4"/><path d="M24,88.6 C31,90.4 39,90.4 46,88.6"/><path d="M35,7.5 V13.5"/></g>' +
+    flame(4.6, 30, 0.8, "f3") + flame(65.4, 30, 0.8, "f2") + flame(35, 27.6, 0.95, "") + "</svg>";
+
+  (function temple() {
+    var s = '<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+    s += '<defs><linearGradient id="pondG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E7D3"/><stop offset="1" stop-color="#F4E2D2"/></linearGradient></defs>';
+    s += '<circle cx="240" cy="158" r="92" fill="#F5E6A8" opacity=".38"/>';
+    s += '<g fill="#B7C2A6" opacity=".8"><ellipse cx="128" cy="228" rx="52" ry="24"/><ellipse cx="356" cy="228" rx="56" ry="26"/><ellipse cx="86" cy="236" rx="36" ry="17"/><ellipse cx="398" cy="236" rx="38" ry="18"/></g>';
+    s += '<rect x="0" y="240" width="480" height="60" fill="url(#pondG)"/>';
+    s += '<g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M52 258 h44"/><path d="M384 266 h52"/><path d="M120 282 h34"/><path d="M330 286 h40"/></g>';
+    s += '<g stroke="#9C4A5B" stroke-width="3" stroke-linecap="round" opacity=".28"><path d="M196 252 h88"/><path d="M208 264 h64"/><path d="M220 276 h40"/></g>';
+    s += '<g stroke="#D9B45C" stroke-width="2.4" stroke-linecap="round" opacity=".5"><path d="M202 258 h76"/><path d="M214 270 h52"/></g>';
+    var tiers = [[196,222,68,60],[172,196,58,50],[150,172,48,41],[130,150,39,33],[112,130,31,26]];
+    var fills = ["#8A3B4F","#9C4A5B","#8A3B4F","#9C4A5B","#8A3B4F"];
+    tiers.forEach(function (t, i) {
+      var y0 = t[0], y1 = t[1], hb = t[2], ht = t[3];
+      s += '<path d="M' + (240 - hb) + ',' + y1 + ' L' + (240 - ht) + ',' + y0 + ' L' + (240 + ht) + ',' + y0 + ' L' + (240 + hb) + ',' + y1 + ' Z" fill="' + fills[i] + '"/>';
+      s += '<rect x="' + (240 - hb - 3) + '" y="' + (y1 - 3) + '" width="' + (2 * hb + 6) + '" height="4" rx="2" fill="#D9B45C"/>';
+      var n = Math.max(3, Math.round(hb / 13)), span = hb * 1.24;
+      for (var k = 0; k < n; k++) {
+        var x = 240 - span / 2 + span * (k / (n - 1));
+        s += '<path d="M' + (x - 3.4).toFixed(1) + ',' + (y1 - 7) + ' v-7 a3.4,3.4 0 0 1 6.8,0 v7 Z" fill="#F7E8C9" opacity=".92"/>';
+      }
+    });
+    s += '<rect x="164" y="222" width="152" height="20" rx="3" fill="#7B3247"/>';
+    s += '<rect x="164" y="222" width="152" height="4" fill="#D9B45C"/>';
+    s += '<path d="M228,242 v-12 a12,12 0 0 1 24,0 v12 Z" fill="#4A2432"/>';
+    s += '<rect x="210" y="104" width="60" height="9" rx="3" fill="#7B3247"/><rect x="210" y="104" width="60" height="3" fill="#D9B45C"/>';
+    s += '<g fill="#D9B45C"><circle cx="222" cy="99" r="4.6"/><circle cx="258" cy="99" r="4.6"/><path d="M240,84 C244,90 244,96 240,100 C236,96 236,90 240,84Z"/><circle cx="240" cy="82" r="2.4"/></g>';
+    function leaf(x, y, rot, len, wid, col, flip) {
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + (flip ? -1 : 1) + ',1) rotate(' + rot + ')">' +
+        '<path d="M0,0 C' + (len * .3) + ',' + (-wid) + ' ' + (len * .72) + ',' + (-wid) + ' ' + len + ',0 C' + (len * .72) + ',' + wid + ' ' + (len * .3) + ',' + wid + ' 0,0 Z" fill="' + col + '"/>' +
+        '<path d="M4,0 L' + (len - 6) + ',0" stroke="#5F7052" stroke-width="1.4" opacity=".55"/></g>';
+    }
+    s += leaf(2, 302, -52, 138, 17, "#93A884", 0);
+    s += leaf(-4, 304, -30, 152, 19, "#7E9470", 0);
+    s += leaf(-2, 306, -12, 128, 16, "#A9B99B", 0);
+    s += leaf(478, 302, -52, 138, 17, "#93A884", 1);
+    s += leaf(484, 304, -30, 152, 19, "#7E9470", 1);
+    s += leaf(482, 306, -12, 128, 16, "#A9B99B", 1);
+    s += '<g fill="#8FA382"><ellipse cx="118" cy="284" rx="26" ry="6"/><ellipse cx="366" cy="290" rx="30" ry="7"/><ellipse cx="160" cy="294" rx="18" ry="5"/></g>';
+    function lotus(x, y, sc, c1, c2) {
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">' +
+        '<path d="M0,-16 C5,-7 5,2 0,8 C-5,2 -5,-7 0,-16Z" fill="' + c1 + '"/>' +
+        '<path d="M-15,-9 C-7,-7 -2,0 -1,8 C-9,6 -14,0 -15,-9Z" fill="' + c2 + '"/>' +
+        '<path d="M15,-9 C7,-7 2,0 1,8 C9,6 14,0 15,-9Z" fill="' + c2 + '"/></g>';
+    }
+    s += lotus(92, 272, 1.05, "#E58CA5", "#F2A9BF");
+    s += lotus(392, 278, 0.9, "#E58CA5", "#F7C3D2");
+    s += lotus(142, 288, 0.62, "#F2A9BF", "#F7C3D2");
+    s += "</svg>";
+    document.getElementById("templeArt").innerHTML = s;
+  })();
+
+  var heartPath = "M12,21 C12,21 1,13.5 1,7 C1,3.5 3.7,1 7,1 C9.2,1 11,2.3 12,4 C13,2.3 14.8,1 17,1 C20.3,1 23,3.5 23,7 C23,13.5 12,21 12,21Z";
+  var html = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function (d) {
+    return '<div class="ch' + (d === "Sun" ? " sun" : "") + '">' + d + "</div>";
+  }).join("");
+  for (var day = 1; day <= 28; day++) {
+    var isSun = day % 7 === 0;
+    if (day === 14) {
+      html += '<div class="cd hit"><div class="hrt" aria-hidden="true"><svg viewBox="0 0 24 22"><path d="' + heartPath + '" fill="' + HEART + '"/></svg></div><span>14</span></div>';
+    } else {
+      html += '<div class="cd' + (isSun ? " sun" : "") + '">' + day + "</div>";
+    }
+  }
+  document.getElementById("calgrid").innerHTML = html;
+
+  var sky = document.getElementById("sky");
+  var sparks = [], seed = 11;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  if (!reduced) {
+    for (var i = 0; i < 18; i++) {
+      var star = i % 3 === 0;
+      var el = document.createElement("div");
+      el.className = "spark";
+      if (star) {
+        el.style.width = "5px"; el.style.height = "5px";
+        el.innerHTML = '<svg viewBox="0 0 10 10"><path d="M5,0 L6.1,3.9 L10,5 L6.1,6.1 L5,10 L3.9,6.1 L0,5 L3.9,3.9 Z" fill="#DFA93E"/></svg>';
+      } else {
+        var ds = 2 + rnd() * 2;
+        el.style.width = ds + "px"; el.style.height = ds + "px";
+        el.style.borderRadius = "50%";
+        el.style.background = "#E3B84E";
+        el.style.boxShadow = "0 0 5px 1px rgba(227,184,78,.75)";
+      }
+      sky.appendChild(el);
+      sparks.push({ el: el, x: 0.05 + rnd() * 0.9, sp: 0.25 + rnd() * 0.5, ph: rnd() * 1.3, f: 0.005 + rnd() * 0.007, sw: 4 + rnd() * 8 });
+    }
+  }
+
+  var sections = document.querySelectorAll("[data-reveal]");
+  if (reduced || !("IntersectionObserver" in window)) {
+    sections.forEach(function (s) { s.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+  if (reduced) return;
+
+  var progressBar = document.getElementById("progressBar");
+  var kolamBadge = document.getElementById("kolamBadge");
+  var tickerTrack = document.getElementById("tickerTrack");
+  var big14 = document.getElementById("big14");
+  var s2Title = document.getElementById("s2Title");
+  var scrollCue = document.getElementById("scrollCue");
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var parallaxXEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax-x]"));
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight, vw = Math.min(480, window.innerWidth);
+    var max = document.documentElement.scrollHeight - vh;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    progressBar.style.transform = "scaleX(" + p + ")";
+    kolamBadge.style.transform = "rotate(" + (y * 0.22) + "deg)";
+    parallaxEls.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute("data-parallax"));
+      el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+    });
+    parallaxXEls.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute("data-parallax-x"));
+      el.style.transform = "rotate(-6deg) translate3d(" + offset.toFixed(1) + "px,0,0)";
+    });
+    scrollCue.style.opacity = Math.max(0, 1 - y / 260);
+    var r2 = s2Title.getBoundingClientRect();
+    if (r2.bottom > 0 && r2.top < vh) {
+      var t2 = Math.min(1, Math.max(0, 1 - r2.top / vh));
+      s2Title.style.transform = "translate3d(" + ((t2 - 0.5) * 22).toFixed(1) + "px,0,0)";
+    }
+    var r14 = big14.getBoundingClientRect();
+    var t = 1 - Math.min(1, Math.max(0, (r14.top - vh * 0.15) / (vh * 0.7)));
+    big14.style.transform = "scale(" + (0.88 + t * 0.12).toFixed(3) + ")";
+    var half = tickerTrack.scrollWidth / 2;
+    if (half > 0) tickerTrack.style.transform = "translate3d(" + (-((y * 0.45) % half)).toFixed(1) + "px,0,0)";
+    sparks.forEach(function (sp) {
+      var span = vh + 40;
+      var py = span - (((sp.ph * span + y * sp.sp) % span)) - 20;
+      var px = sp.x * vw + Math.sin(y * 0.004 + sp.ph * 9) * sp.sw;
+      var v = Math.pow(Math.abs(Math.sin(y * sp.f + sp.ph * 7)), 2);
+      sp.el.style.opacity = (0.18 + 0.72 * v).toFixed(3);
+      sp.el.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0) scale(" + (0.75 + 0.45 * v).toFixed(3) + ")";
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
