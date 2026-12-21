@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -162,6 +162,50 @@
   .fin-names .fin-name{display:block;white-space:nowrap}
   .fin-names .fin-amp{font-style:italic;color:var(--gold)}
 
+  /* Tap-to-open cover + background music */
+  html.locked,html.locked body{overflow:hidden;height:100svh}
+  .cover{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;cursor:pointer;
+    background:radial-gradient(ellipse at 50% 0%,#F3E7DE 0%,#E9E4D8 58%,#DFE3D2 100%);
+    transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),visibility 0s linear .95s}
+  .cover-card{position:relative;width:min(480px,100%);height:100%;overflow:hidden;text-align:center;
+    background:radial-gradient(ellipse at 50% 22%,#FFF9F1 0%,var(--blush) 58%,#EFD9D2 100%);
+    box-shadow:0 0 70px rgba(122,101,92,.22);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:clamp(64px,10svh,92px) var(--pad) calc(clamp(56px,9svh,84px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cover .lotus-motif{width:122px;margin:0 auto}
+  .cover-sri{font-family:"Gilda Display",serif;font-size:14px;letter-spacing:.34em;color:var(--ink-soft);margin-top:20px}
+  .cover-names{font-family:"Gilda Display",serif;color:var(--heart);font-size:min(9.4vw,44px);line-height:1.32;margin-top:14px}
+  .cover-names .fin-name{display:block;white-space:nowrap}
+  .cover-names .fin-amp{font-style:italic;color:var(--gold)}
+  .cover-date{font-weight:700;font-size:13.5px;letter-spacing:.42em;text-indent:.42em;color:var(--ink-soft);margin-top:16px}
+  .seal{position:relative;margin-top:clamp(30px,6svh,48px);width:86px;height:86px;border-radius:50%;border:0;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#F9EBC0,#E4C878 55%,#BF9B45);
+    box-shadow:0 10px 28px rgba(154,107,31,.35),inset 0 0 0 1.5px rgba(255,253,248,.65),inset 0 0 0 7px rgba(154,107,31,.28);
+    display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+  .seal svg{width:30px;height:28px;display:block}
+  .seal::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(191,155,69,.75);animation:seal-pulse 2.2s ease-out infinite;pointer-events:none}
+  @keyframes seal-pulse{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.42);opacity:0}100%{transform:scale(1.42);opacity:0}}
+  .cover-tap{font-family:"Gilda Display",serif;font-style:italic;font-size:clamp(19px,5.4vw,22px);color:var(--heart);margin-top:22px}
+  .cover-music{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+  .cover-music svg{width:13px;height:13px;fill:var(--gold-deep)}
+  .cover.opened{opacity:0;transform:translateY(-3.5%);pointer-events:none;visibility:hidden}
+  .music-toggle{position:fixed;z-index:90;left:max(14px,calc(50% - 226px));
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;padding:0;
+    background:radial-gradient(circle at 35% 30%,#F9EBC0,#E4C878 55%,#BF9B45);
+    box-shadow:0 4px 18px rgba(74,56,48,.25),inset 0 0 0 1.5px rgba(255,253,248,.6),inset 0 0 0 6px rgba(154,107,31,.25);
+    display:none;place-items:center;-webkit-tap-highlight-color:transparent}
+  body.opened .music-toggle{display:grid;animation:toggle-in .6s ease .35s both}
+  body.opened .music-toggle.unavailable{display:none}
+  @keyframes toggle-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .music-toggle .disc{display:grid;place-items:center;width:100%;height:100%}
+  .music-toggle svg{width:19px;height:19px;fill:#5E430E;display:block}
+  .music-toggle.playing .disc{animation:disc-spin 7s linear infinite}
+  .music-toggle:not(.playing) svg{opacity:.55}
+  .music-toggle .slash{position:absolute;left:9px;right:9px;top:50%;height:1.8px;border-radius:2px;background:#5E430E;transform:rotate(-38deg);opacity:0;transition:opacity .25s ease}
+  .music-toggle:not(.playing) .slash{opacity:.85}
+  @keyframes disc-spin{to{transform:rotate(360deg)}}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .rv,.rv-z,.rv-l,.rv-r{opacity:1;transform:none;filter:none;transition:none}
@@ -169,6 +213,9 @@
     .in .cd .hrt svg,.in .flame{animation:none}
     .ticker{transform:none}
     .sky{display:none}
+    .seal::after{animation:none;opacity:0}
+    .music-toggle.playing .disc{animation:none}
+    .cover{transition:opacity .3s ease,visibility 0s linear .35s}
   }
 </style>
 </head>
@@ -179,6 +226,33 @@
 
 <div class="kolam-badge" aria-hidden="true">
   <svg id="kolamBadge" viewBox="0 0 29.2 29.2" fill="none"></svg>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="Pause music" aria-pressed="true">
+  <span class="disc" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.76.64-.9l10-3.33A1 1 0 0 1 19 1.92v12.58a3 3 0 1 1-2-2.83V6.1l-8 2.67v9.73z"/></svg>
+  </span>
+  <span class="slash" aria-hidden="true"></span>
+</button>
+
+<div class="cover" id="cover">
+  <div class="cover-card">
+    <div class="kolam-strip top" data-kolam aria-hidden="true"></div>
+    <div class="kolam-strip bottom" data-kolam aria-hidden="true"></div>
+    <div class="lotus-motif" data-lotus aria-hidden="true"></div>
+    <p class="cover-sri">Sri Ramajayam</p>
+    <p class="cover-names"><span class="fin-name">S. Subramanian <span class="fin-amp">&amp;</span></span><span class="fin-name">Dr.&nbsp;P.&nbsp;Varsha</span></p>
+    <p class="cover-date">14 · 02 · 2027</p>
+    <button class="seal" id="openSeal" type="button" aria-label="Tap to open the invitation">
+      <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12,21 C12,21 1,13.5 1,7 C1,3.5 3.7,1 7,1 C9.2,1 11,2.3 12,4 C13,2.3 14.8,1 17,1 C20.3,1 23,3.5 23,7 C23,13.5 12,21 12,21Z" fill="#7B1E48"/></svg>
+    </button>
+    <p class="cover-tap">Tap to open</p>
+    <p class="cover-music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.76.64-.9l10-3.33A1 1 0 0 1 19 1.92v12.58a3 3 0 1 1-2-2.83V6.1l-8 2.67v9.73z"/></svg>
+      With music
+    </p>
+  </div>
 </div>
 
 <main class="page">
@@ -543,16 +617,84 @@
   }
 
   var sections = document.querySelectorAll("[data-reveal]");
-  if (reduced || !("IntersectionObserver" in window)) {
-    sections.forEach(function (s) { s.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
-    sections.forEach(function (s) { io.observe(s); });
+  var revealsStarted = false;
+  function startReveals() {
+    if (revealsStarted) return;
+    revealsStarted = true;
+    if (reduced || !("IntersectionObserver" in window)) {
+      sections.forEach(function (s) { s.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
+      sections.forEach(function (s) { io.observe(s); });
+    }
   }
+
+  /* Tap-to-open cover + background music (bgm.mp3 beside this page).
+     If the music file is missing or fails, the invitation still opens
+     and works silently — no error UI. */
+  var cover = document.getElementById("cover");
+  var bgm = document.getElementById("bgm");
+  var musicToggle = document.getElementById("musicToggle");
+  var fadeTimer = null;
+  function setTogglePlaying(playing) {
+    musicToggle.classList.toggle("playing", playing);
+    musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    musicToggle.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+  }
+  function fadeVolumeTo(target, ms) {
+    window.clearInterval(fadeTimer);
+    var steps = Math.max(1, Math.round(ms / 50));
+    var step = (target - bgm.volume) / steps, n = 0;
+    fadeTimer = window.setInterval(function () {
+      n++;
+      bgm.volume = Math.min(1, Math.max(0, bgm.volume + step));
+      if (n >= steps) { bgm.volume = target; window.clearInterval(fadeTimer); }
+    }, 50);
+  }
+  function playMusic(fadeMs) {
+    var attempt;
+    try { attempt = bgm.play(); } catch (err) { setTogglePlaying(false); return; }
+    if (attempt && attempt.then) {
+      attempt.then(function () {
+        setTogglePlaying(true);
+        fadeVolumeTo(0.8, fadeMs);
+      }).catch(function () { setTogglePlaying(false); });
+    } else {
+      setTogglePlaying(true);
+      fadeVolumeTo(0.8, fadeMs);
+    }
+  }
+  bgm.addEventListener("error", function () {
+    musicToggle.classList.add("unavailable");
+    setTogglePlaying(false);
+  }, true);
+  musicToggle.addEventListener("click", function () {
+    if (bgm.paused) {
+      playMusic(600);
+    } else {
+      window.clearInterval(fadeTimer);
+      bgm.pause();
+      setTogglePlaying(false);
+    }
+  });
+  var opened = false;
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    cover.classList.add("opened");
+    document.documentElement.classList.remove("locked");
+    document.body.classList.add("opened");
+    window.scrollTo(0, 0);
+    startReveals();
+    bgm.volume = 0;
+    playMusic(2000);
+    window.setTimeout(function () { cover.style.display = "none"; }, 1000);
+  }
+  cover.addEventListener("click", openInvitation);
   if (reduced) return;
 
   var progressBar = document.getElementById("progressBar");
